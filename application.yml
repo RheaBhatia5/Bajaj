@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:bfhdb;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  baseUrl: "https://bfhldevapigw.healthrx.co.in"
+  generateWebhookPath: "/hiring/generateWebhook/JAVA"   # Step 1 endpoint :contentReference[oaicite:4]{index=4}
+  submitPath: "/hiring/testWebhook/JAVA"                 # Step 4 endpoint :contentReference[oaicite:5]{index=5}
+  # ✏️ Fill these with your real details:
+  candidate:
+    name: "Your Name"
+    regNo: "REG12347"   # last 2 digits decide the question link :contentReference[oaicite:6]{index=6}
+    email: "you@example.com"
+  # How to pass Authorization header on submit. The brief shows just the raw token in Authorization.
+  # Keep 'prefix' empty unless they explicitly require "Bearer ".
+  auth:
+    headerName: "Authorization"
+    prefix: ""          # or "Bearer " if needed
+  # Where your final SQL is read from:
+  solutionFile: "solution.sql"
